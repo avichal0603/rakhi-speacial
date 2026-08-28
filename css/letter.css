@@ -1,0 +1,216 @@
+/* ============================================================
+   LETTER.CSS — Handwritten Rakhi letter section (Serene Theme)
+   ============================================================ */
+
+.letter {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--r-bg-paper);
+  padding: var(--r-space-96) var(--r-container-padding);
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Soft gradient overlay */
+.letter::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(500px circle at 20% 30%, rgba(242,208,214,0.15), transparent),
+    radial-gradient(400px circle at 80% 70%, rgba(176,196,222,0.1), transparent);
+  pointer-events: none;
+}
+
+/* ---- Petals ---- */
+.letter__petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.letter__petal {
+  position: absolute;
+  width: 20px;
+  height: 35px;
+  background: radial-gradient(ellipse at 30% 30%, var(--r-blush), var(--r-rose));
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  opacity: 0;
+  animation: petal-fall linear forwards;
+  will-change: transform;
+}
+
+.letter__petal:nth-child(odd) {
+  background: radial-gradient(ellipse at 30% 30%, var(--r-frost), var(--r-periwinkle));
+}
+
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-100px) rotate(0deg) translateX(0);
+  }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.4; }
+  100% {
+    opacity: 0;
+    transform: translateY(110vh) rotate(720deg) translateX(100px);
+  }
+}
+
+/* ---- Letter Container ---- */
+.letter__container {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  width: 100%;
+  opacity: 0;
+  transform: scale(0.9) rotate(-1deg);
+}
+
+.letter__paper {
+  position: relative;
+  background: rgba(255, 255, 254, 0.95);
+  padding: clamp(2rem, 6vw, 4rem);
+  border-radius: var(--r-radius-md);
+  box-shadow:
+    0 2px 4px rgba(0,0,0,0.04),
+    0 10px 40px rgba(139,111,142,0.08),
+    inset 0 0 80px rgba(242,208,214,0.2);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(242,208,214,0.3);
+  /* Paper texture via repeating gradient */
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 31px,
+      rgba(212,137,155,0.04) 31px,
+      rgba(212,137,155,0.04) 32px
+    );
+  background-size: 100% 32px;
+  background-position: 0 20px;
+}
+
+/* ---- Decorative Corners ---- */
+.letter__corner {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  transition: opacity var(--r-trans-slow);
+}
+
+.letter__corner::before,
+.letter__corner::after {
+  content: '';
+  position: absolute;
+  background: var(--r-accent);
+  opacity: 0.25;
+}
+
+.letter__corner--tl { top: 12px; left: 12px; }
+.letter__corner--tl::before { top: 0; left: 0; width: 20px; height: 1.5px; }
+.letter__corner--tl::after { top: 0; left: 0; width: 1.5px; height: 20px; }
+
+.letter__corner--tr { top: 12px; right: 12px; }
+.letter__corner--tr::before { top: 0; right: 0; width: 20px; height: 1.5px; }
+.letter__corner--tr::after { top: 0; right: 0; width: 1.5px; height: 20px; }
+
+.letter__corner--bl { bottom: 12px; left: 12px; }
+.letter__corner--bl::before { bottom: 0; left: 0; width: 20px; height: 1.5px; }
+.letter__corner--bl::after { bottom: 0; left: 0; width: 1.5px; height: 20px; }
+
+.letter__corner--br { bottom: 12px; right: 12px; }
+.letter__corner--br::before { bottom: 0; right: 0; width: 20px; height: 1.5px; }
+.letter__corner--br::after { bottom: 0; right: 0; width: 1.5px; height: 20px; }
+
+/* ---- Letter Content ---- */
+.letter__content {
+  position: relative;
+}
+
+.letter__greeting {
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--r-primary);
+  margin-bottom: var(--r-space-32);
+}
+
+.letter__line {
+  margin-bottom: var(--r-space-16);
+  color: var(--r-text);
+  opacity: 0;
+  transform: translateY(15px);
+  filter: blur(8px);
+}
+
+.letter__line--gap {
+  margin-top: var(--r-space-32);
+}
+
+.letter__line--highlight {
+  color: var(--r-primary);
+  font-weight: var(--r-fw-bold);
+  font-size: 1.15em;
+}
+
+.letter__line--quote {
+  color: var(--r-accent);
+  font-style: italic;
+  font-size: 1.1em;
+  padding-left: var(--r-space-24);
+  border-left: 3px solid var(--r-accent);
+}
+
+.letter__line--big {
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  color: var(--r-primary);
+  margin-top: var(--r-space-32);
+}
+
+/* ---- Signature ---- */
+.letter__signature {
+  margin-top: var(--r-space-48);
+  text-align: right;
+}
+
+.letter__sign-off {
+  color: var(--r-text-light);
+  font-size: 1.5rem;
+}
+
+.letter__name {
+  color: var(--r-primary);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: var(--r-fw-bold);
+}
+
+/* ---- Wax Seal ---- */
+.letter__seal {
+  position: absolute;
+  bottom: -20px;
+  right: 40px;
+  width: 70px;
+  height: 70px;
+  background: radial-gradient(circle at 40% 40%, var(--r-accent), var(--r-primary));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 4px 15px rgba(212,137,155,0.3),
+    inset 0 2px 4px rgba(255,255,255,0.2),
+    inset 0 -2px 4px rgba(0,0,0,0.15);
+  opacity: 0;
+  transform: scale(2) rotate(-20deg);
+}
+
+.letter__seal-text {
+  font-size: 1.8rem;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+}

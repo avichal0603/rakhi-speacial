@@ -1,0 +1,176 @@
+/* ============================================================
+   VARIABLES.CSS — Design System Tokens
+   Serene Theme: White / Cream / Blush Pink / Soft Blue
+   ============================================================ */
+
+:root {
+  /* ---- Colors: Serene Palette ---- */
+  --r-primary: #8B6F8E;
+  --r-primary-light: #B89EBA;
+  --r-primary-dark: #5E4A60;
+  --r-secondary: #C4956A;
+  --r-secondary-light: #E8C9A8;
+  --r-secondary-dark: #9B7450;
+  --r-accent: #D4899B;
+  --r-accent-light: #F0B8C8;
+  --r-saffron: #E8B87A;
+
+  /* Blush / Rose tones */
+  --r-blush: #F2D0D6;
+  --r-blush-deep: #E6A8B4;
+  --r-rose: #DAADB6;
+  --r-lavender: #C8B8D8;
+  --r-periwinkle: #B0C4DE;
+  --r-sky: #AECCE4;
+  --r-frost: #D6E8F0;
+
+  /* Backgrounds */
+  --r-bg-cream: #FAF6F2;
+  --r-bg-warm: #FFF8F3;
+  --r-bg-paper: #FDF5EE;
+  --r-bg-dark: #2A2030;
+  --r-bg-night: #1E1828;
+  --r-bg-charcoal: #342A3E;
+  --r-bg-glass: rgba(255, 255, 255, 0.6);
+  --r-bg-glass-dark: rgba(42, 32, 48, 0.85);
+
+  /* Text */
+  --r-text: #3D3044;
+  --r-text-light: #7A6B82;
+  --r-text-muted: #A898B0;
+  --r-text-on-dark: #F0E8F4;
+  --r-text-gold: #C4956A;
+
+  --r-white: #FFFFFF;
+  --r-black: #000000;
+
+  /* ---- Gradients ---- */
+  --r-grad-gold: linear-gradient(135deg, #C4956A, #E8C9A8, #C4956A);
+  --r-grad-maroon: linear-gradient(135deg, #8B6F8E, #D4899B);
+  --r-grad-warm: linear-gradient(180deg, #FAF6F2, #FFF8F3);
+  --r-grad-dark: linear-gradient(180deg, #2A2030, #342A3E);
+  --r-grad-hero: radial-gradient(ellipse at 30% 50%, #FFF8F3 0%, #FAF6F2 40%, #FDF5EE 100%);
+  --r-grad-shimmer: linear-gradient(90deg, transparent 0%, rgba(196,149,106,0.2) 50%, transparent 100%);
+  --r-grad-progress: linear-gradient(90deg, #D4899B, #C4956A, #B0C4DE);
+  --r-grad-aurora: linear-gradient(135deg, #F2D0D6, #B0C4DE, #C8B8D8, #AECCE4);
+  --r-grad-blush: linear-gradient(135deg, #F2D0D6, #FFF8F3, #D6E8F0);
+  --r-grad-glass: linear-gradient(135deg, rgba(255,255,255,0.5), rgba(255,255,255,0.2));
+  --r-grad-silk: linear-gradient(180deg, rgba(242,208,214,0.3), rgba(176,196,222,0.3));
+
+  /* ---- Typography ---- */
+  --r-font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --r-font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --r-font-handwritten: 'Caveat', 'Comic Sans MS', cursive;
+
+  --r-fs-hero: clamp(3rem, 8vw, 8rem);
+  --r-fs-h1: clamp(2.5rem, 5vw, 5rem);
+  --r-fs-h2: clamp(2rem, 4vw, 3.5rem);
+  --r-fs-h3: clamp(1.5rem, 3vw, 2.5rem);
+  --r-fs-h4: clamp(1.25rem, 2vw, 1.75rem);
+  --r-fs-body: clamp(1rem, 1.2vw, 1.2rem);
+  --r-fs-body-lg: clamp(1.1rem, 1.5vw, 1.4rem);
+  --r-fs-small: clamp(0.85rem, 1vw, 0.95rem);
+  --r-fs-tiny: 0.75rem;
+  --r-fs-handwritten: clamp(1.5rem, 3vw, 2.8rem);
+  --r-fs-counter: clamp(4rem, 10vw, 12rem);
+  --r-fs-story-number: clamp(6rem, 15vw, 14rem);
+
+  --r-fw-light: 300;
+  --r-fw-regular: 400;
+  --r-fw-medium: 500;
+  --r-fw-semibold: 600;
+  --r-fw-bold: 700;
+  --r-fw-black: 900;
+
+  --r-lh-tight: 1.1;
+  --r-lh-normal: 1.6;
+  --r-lh-relaxed: 1.8;
+  --r-lh-loose: 2.0;
+
+  /* ---- Spacing ---- */
+  --r-space-4: 0.25rem;
+  --r-space-8: 0.5rem;
+  --r-space-12: 0.75rem;
+  --r-space-16: 1rem;
+  --r-space-20: 1.25rem;
+  --r-space-24: 1.5rem;
+  --r-space-32: 2rem;
+  --r-space-40: 2.5rem;
+  --r-space-48: 3rem;
+  --r-space-64: 4rem;
+  --r-space-80: 5rem;
+  --r-space-96: 6rem;
+  --r-space-128: 8rem;
+
+  /* ---- Border Radius ---- */
+  --r-radius-sm: 8px;
+  --r-radius-md: 16px;
+  --r-radius-lg: 24px;
+  --r-radius-xl: 40px;
+  --r-radius-full: 9999px;
+
+  /* ---- Shadows: Soft & Dreamy ---- */
+  --r-shadow-subtle: 0 2px 12px rgba(139,111,142,0.06);
+  --r-shadow-medium: 0 8px 30px rgba(139,111,142,0.1);
+  --r-shadow-strong: 0 20px 60px rgba(139,111,142,0.15);
+  --r-shadow-glow-gold: 0 0 40px rgba(196,149,106,0.2);
+  --r-shadow-glow-gold-strong: 0 0 80px rgba(196,149,106,0.35);
+  --r-shadow-glow-maroon: 0 0 40px rgba(139,111,142,0.2);
+  --r-shadow-float: 0 30px 80px rgba(139,111,142,0.12);
+  --r-shadow-glass: 0 8px 32px rgba(139,111,142,0.08);
+  --r-shadow-blush: 0 0 60px rgba(212,137,155,0.15);
+  --r-shadow-frost: 0 0 40px rgba(176,196,222,0.2);
+
+  /* ---- Transitions ---- */
+  --r-trans-fast: 0.2s;
+  --r-trans-normal: 0.4s;
+  --r-trans-slow: 0.8s;
+  --r-trans-glacial: 1.2s;
+  --r-trans-crawl: 2s;
+
+  /* ---- Easings ---- */
+  --r-ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --r-ease-out-cubic: cubic-bezier(0.33, 1, 0.68, 1);
+  --r-ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --r-ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --r-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --r-ease-bounce: cubic-bezier(0.34, 1.80, 0.64, 1);
+
+  /* ---- Z-Index ---- */
+  --r-z-behind: -1;
+  --r-z-base: 1;
+  --r-z-above: 10;
+  --r-z-nav: 50;
+  --r-z-stories-nav: 60;
+  --r-z-overlay: 100;
+  --r-z-grain: 500;
+  --r-z-cursor: 9998;
+  --r-z-preloader: 9999;
+  --r-z-opening: 10000;
+
+  /* ---- Container ---- */
+  --r-container-sm: 640px;
+  --r-container-md: 768px;
+  --r-container-lg: 1024px;
+  --r-container-xl: 1200px;
+  --r-container-2xl: 1400px;
+  --r-container-padding: clamp(1rem, 4vw, 3rem);
+
+  /* ---- Animations ---- */
+  --r-anim-stagger-char: 0.04s;
+  --r-anim-stagger-word: 0.06s;
+  --r-anim-stagger-line: 0.08s;
+  --r-anim-stagger-card: 0.12s;
+
+  /* ---- Blur ---- */
+  --r-blur-sm: 4px;
+  --r-blur-md: 10px;
+  --r-blur-lg: 20px;
+  --r-blur-xl: 40px;
+
+  /* ---- Dynamic (set by JS) ---- */
+  --r-dynamic-bg: #FAF6F2;
+  --r-cursor-x: 50%;
+  --r-cursor-y: 50%;
+  --r-scroll-progress: 0;
+}

@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Rakshabandhan Akriti Didi</title>
+    <meta name="description" content="A premium, hand-crafted Rakshabandhan tribute for the best sister — built with love and thousands of lines of code.">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/opening.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/stories.css">
+    <link rel="stylesheet" href="css/gallery.css">
+    <link rel="stylesheet" href="css/letter.css">
+    <link rel="stylesheet" href="css/finale.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-bg-color="#FAF6F2">
+
+    <!-- Global Elements -->
+    <div class="scroll-progress-bar"></div>
+    <div id="cursor-container"></div>
+    
+    <!-- ============================================================
+         OPENING CEREMONY — Grand Entrance
+         ============================================================ -->
+    <div class="opening-ceremony">
+        <!-- Floating Background Orbs -->
+        <div class="opening__orb opening__orb--1"></div>
+        <div class="opening__orb opening__orb--2"></div>
+        <div class="opening__orb opening__orb--3"></div>
+
+        <div class="opening__stage">
+            <!-- Rakhi Thread Drawing Scene (SVG injected by JS) -->
+            <div class="opening__rakhi-scene"></div>
+
+            <!-- Gift Box with Lid Animation -->
+            <div class="opening__giftbox">
+                <div class="giftbox__ribbon-left"></div>
+                <div class="giftbox__ribbon-right"></div>
+                <div class="giftbox__lid"></div>
+                <div class="giftbox__body"></div>
+                <div class="giftbox__reveal">
+                    <div class="giftbox__reveal-item">🎀</div>
+                    <div class="giftbox__reveal-item">💝</div>
+                    <div class="giftbox__reveal-item">✨</div>
+                    <div class="giftbox__reveal-item">🌸</div>
+                </div>
+            </div>
+
+            <!-- Interactive Widget Cards -->
+            <div class="opening__widgets">
+                <div class="opening__widget">
+                    <div class="opening__widget-icon opening__widget-icon--blush">❤️</div>
+                    <div class="opening__widget-text">
+                        Bond Strength
+                        <span class="opening__widget-label">∞ Unbreakable</span>
+                    </div>
+                </div>
+                <div class="opening__widget">
+                    <div class="opening__widget-icon opening__widget-icon--blue">📅</div>
+                    <div class="opening__widget-text">
+                        Years Together
+                        <span class="opening__widget-label">Since Forever</span>
+                    </div>
+                </div>
+                <div class="opening__widget">
+                    <div class="opening__widget-icon opening__widget-icon--lavender">💻</div>
+                    <div class="opening__widget-text">
+                        Lines of Love
+                        <span class="opening__widget-label">10,000+ Written</span>
+                    </div>
+                </div>
+                <div class="opening__widget">
+                    <div class="opening__widget-icon opening__widget-icon--gold">🏎️</div>
+                    <div class="opening__widget-text">
+                        Top Speed
+                        <span class="opening__widget-label">160 km/h Together</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Message -->
+            <div class="opening__message">
+                <h2>Happy Rakshabandhan <span>Akriti Didi</span></h2>
+                <p>A digital tribute, crafted with love</p>
+            </div>
+        </div>
+
+        <button class="opening__skip" aria-label="Skip Opening">Skip →</button>
+    </div>
+
+    <!-- PRELOADER -->
+    <div class="preloader">
+        <div class="preloader__content">
+            <div class="preloader__rakhi">
+                <!-- Inline SVG for animation control -->
+                <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10,50 Q40,30 70,50 T100,50" />
+                    <path d="M190,50 Q160,70 130,50 T100,50" />
+                    <path d="M100,35 A15,15 0 1,1 99.9,35 Z" />
+                    <path d="M100,20 L105,35 L120,40 L105,45 L100,60 L95,45 L80,40 L95,35 Z" />
+                </svg>
+            </div>
+            <div class="preloader__counter">
+                <span class="preloader__number">0</span>
+                <span class="preloader__percent">%</span>
+            </div>
+            <div class="preloader__text">Compiling Memories...</div>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero__background layer-mesh">
+            <div class="hero__gradient-mesh"></div>
+        </div>
+        
+        <div class="hero__floating-elements">
+            <img loading="lazy" src="assets/svg/decorative.svg" class="hero__float-item" style="top: 20%; left: 15%;">
+            <img loading="lazy" src="assets/svg/decorative.svg" class="hero__float-item" style="top: 70%; left: 80%;">
+            <img loading="lazy" src="assets/svg/decorative.svg" class="hero__float-item" style="top: 40%; left: 85%;">
+            <img loading="lazy" src="assets/svg/decorative.svg" class="hero__float-item" style="top: 80%; left: 20%;">
+        </div>
+
+        <div class="hero__content">
+            <div class="hero__rakhi-icon">
+                <img loading="lazy" src="assets/svg/rakhi.svg" alt="Rakhi">
+            </div>
+            <h1 class="hero__title">
+                Happy Rakshabandhan<br>
+                <span class="hero__title-name" data-magnetic>Akriti Didi</span>
+            </h1>
+            <p class="hero__subtitle">
+                <span class="text"></span><span class="typewriter-cursor"></span>
+            </p>
+            
+            <div class="hero__image-container" data-magnetic data-magnetic-strength="0.1">
+                <img src="assets/images/together-1.jpg" alt="Us" class="hero__image" data-parallax="0.1">
+            </div>
+        </div>
+
+        <div class="hero__scroll-indicator">
+            <span class="hero__scroll-text">Scroll Down</span>
+            <svg class="hero__scroll-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- STORIES SECTION -->
+    <section class="stories" id="stories" data-bg-color="#2A2030">
+        <!-- Sticky Navigation -->
+        <div class="stories__counter">
+            <span class="stories__current">01</span>
+            <span class="stories__separator">/</span>
+            <span class="stories__total">06</span>
+        </div>
+        
+        <div class="stories__nav">
+            <div class="stories__nav-line"></div>
+            <button class="stories__nav-dot active" aria-label="Story 1"></button>
+            <button class="stories__nav-dot" aria-label="Story 2"></button>
+            <button class="stories__nav-dot" aria-label="Story 3"></button>
+            <button class="stories__nav-dot" aria-label="Story 4"></button>
+            <button class="stories__nav-dot" aria-label="Story 5"></button>
+            <button class="stories__nav-dot" aria-label="Story 6"></button>
+        </div>
+
+        <div class="stories__pin-container">
+            <div class="stories__track">
+                
+                <!-- Slide 0: Header -->
+                <div class="stories__header slide-panel">
+                    <h2 class="stories__title" data-parallax="0.2">Moments & Memories</h2>
+                    <p class="stories__subtitle" data-parallax="0.1">Six small stories that mean everything.</p>
+                </div>
+
+                <!-- Story 1: Driving -->
+                <article class="story-card slide-panel">
+                    <div class="story-card__inner">
+                        <div class="story-card__media">
+                            <div class="story-card__image-wrapper" data-reveal="circle">
+                                <img loading="lazy" src="assets/images/akriti-1.jpg" alt="Driving" class="story-card__image">
+                            </div>
+                            <span class="story-card__number">01</span>
+                        </div>
+                        <div class="story-card__content">
+                            <span class="story-card__emoji">🏎️</span>
+                            <h3 class="story-card__title">The Expressway & The Wedding</h3>
+                            <div class="story-card__text">
+                                <p>I still remember teaching you how to drive.😜 I was the only one who trusted uh enough when we hit <span class="highlight" id="speed-counter">0</span> km/h on the expressway in ur very first month of driving.</p>
+                                <p>But the ultimate plot twist? who taught uh, trusted uh, sat on nearby on codriver and trusted uh, but...On your wedding day, when I asked for your car keys, you straight up refused.</p>
+                                <p><em>"He drives rash and is a total noob, he doesn't have practice, last time kab chalayi thi tumne, hunh?"</em> you said. The betrayal! 😂 But honestly, that's just classic you.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Story 2: Hello World -->
+                <article class="story-card slide-panel">
+                    <div class="story-card__inner">
+                        <div class="story-card__media">
+                            <div class="story-card__image-wrapper" data-reveal="left-wipe">
+                                <img loading="lazy" src="assets/images/akriti-2.jpg" alt="Coding" class="story-card__image" style="object-position: right center;">
+                            </div>
+                            <span class="story-card__number">02</span>
+                        </div>
+                        <div class="story-card__content">
+                            <span class="story-card__emoji">💻</span>
+                            <h3 class="story-card__title">My First Hello World</h3>
+                            <div class="story-card__text">
+                                <p>Before I knew what an SDE even meant, you were the one who sat me down and taught me how to write my very first C language program.</p>
+                                <p>You literally sparked the engineering journey for me. From that first <code>printf("Hello World");</code> to building full websites, it all started with your patience.</p>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Story 3: Engineering Math -->
+                <article class="story-card slide-panel">
+                    <div class="story-card__inner">
+                        <div class="story-card__media">
+                            <div class="story-card__image-wrapper" data-reveal="diamond">
+                                <img loading="lazy" src="assets/images/together-2.jpg" alt="Math" class="story-card__image">
+                            </div>
+                            <span class="story-card__number">03</span>
+                        </div>
+                        <div class="story-card__content">
+                            <span class="story-card__emoji">📐</span>
+                            <h3 class="story-card__title">The Math Savior</h3>
+                            <div class="story-card__text">
+                                <p>First year engineering mathematics was an absolute nightmare for me. Matrices, calculus, equations that looked like alien text.</p>
+                                <p>But you were there. You sat with me, explained the complex theorems, and made sure I actually passed that exam.</p>
+                                <p>Without you, I'm pretty sure I'd still be stuck trying to figure out double integration!</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Story 4: The Heist -->
+                <article class="story-card slide-panel">
+                    <div class="story-card__inner">
+                        <div class="story-card__media">
+                            <div class="story-card__image-wrapper" data-reveal="top-curtain">
+                                <img loading="lazy" src="assets/images/together-3.jpg" alt="Physics Exam" class="story-card__image">
+                            </div>
+                            <span class="story-card__number">04</span>
+                        </div>
+                        <div class="story-card__content">
+                            <span class="story-card__emoji">🕵️‍♂️</span>
+                            <h3 class="story-card__title">The Great Physics Heist</h3>
+                            <div class="story-card__text">
+                                <p>This is legendary. During my physics exam, you literally pulled up right in front of my college like a getaway driver.</p>
+                                <p>uh picked me up, we drove to a secret spot🤣, and you helped me cheat 🤡 and write the answers so I could submit it online on time.</p>
+
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Story 5: The Spoiling -->
+                <article class="story-card slide-panel">
+                    <div class="story-card__inner">
+                        <div class="story-card__media">
+                            <div class="story-card__image-wrapper" data-reveal="zoom">
+                                <img loading="lazy" src="assets/images/together-1.jpg" alt="Gifts" class="story-card__image">
+                            </div>
+                            <span class="story-card__number">05</span>
+                        </div>
+                        <div class="story-card__content">
+                            <span class="story-card__emoji">🎁</span>
+                            <h3 class="story-card__title">The Official Sponsor</h3>
+                            <div class="story-card__text">
+                                <p>Football and other stuff from Decathlon? Done. Cool sports clothes? Done. Fixing my broken OnePlus phone? Handled.</p>
+                                <p>That premium MacBook hub (Type-C to HDMI/SD/USB) you got me? I use it literally every single day.</p>
+                                <p>You never hesitate to spoil me. You're basically the official sponsor of my life, and I appreciate it more than I say.🤌🏻🧿</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Story 6: The Car Delivery -->
+                <article class="story-card slide-panel">
+                    <div class="story-card__inner">
+                        <div class="story-card__media">
+                            <div class="story-card__image-wrapper" data-reveal="left-wipe">
+                                <img loading="lazy" src="assets/images/car_delivery_sheBeLike.JPG" alt="Car" class="story-card__image" style="object-position: left center;">
+                            </div>
+                            <span class="story-card__number">06</span>
+                        </div>
+                        <div class="story-card__content">
+                            <span class="story-card__emoji">✨</span>
+                            <h3 class="story-card__title">The First Car</h3>
+                            <div class="story-card__text">
+                                <p>Taking me along for your very first car delivery was such a special moment to me!! Seeing you achieve your dreams, step by step, makes me incredibly proud.</p>
+                                <p>And she be like, <em>"abe jaldi do chabi formalities matt karo, mujhe apni car chalani hai...."</em></p>
+                                <p>You're not just my didi, you're my mentor and my best friend, used to be ig🤡. bas wo keh deit ho na, tum sage bhai thodi hi hooo, hit ddifff, and ...</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section class="gallery" id="gallery" data-bg-color="#342A3E">
+        <div class="gallery__header">
+            <h2 class="gallery__title">Car Memories & Beyond</h2>
+            <p class="gallery__subtitle">Some of our best moments, uncropped and unfiltered.</p>
+        </div>
+
+        <div class="gallery__scroll-hint gallery__scroll-hint--left">←</div>
+        <div class="gallery__scroll-hint gallery__scroll-hint--right">→</div>
+
+        <div class="gallery__wrapper">
+            <div class="gallery__track">
+                
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/DSC_0008.JPG" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Beautiful moments ✨</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/DSC_0064.JPG" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Just good vibes and smiles.</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/DSC_0066.JPG" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">The excitement was real ✨</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/DSC_0075.JPG" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Classic poses as always 📸</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/WhatsApp%20Image%202026-08-28%20at%2010.24.19.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Unforgettable ✨</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/WhatsApp%20Image%202026-08-28%20at%2010.24.51.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Smiles all around 💖</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/WhatsApp%20Image%202026-08-28%20at%2010.24.55.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Perfect day 🌟</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/WhatsApp%20Image%202026-08-28%20at%2010.25.28.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Memories we made 🦋</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/after_rakhi_shot.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">After Rakhi Shenanigans 😎</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/akriti-1.jpg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">The Delivery Day! 🚗</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/akriti-2.jpg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Tech talks 💻</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/cafe_selfie.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Cafe Selfies ☕️</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/car_delivery_sheBeLike.JPG" alt="Gallery Photo" class="photo-card__image" style="object-position: left center;"><div class="photo-card__info"><p class="photo-card__description">She be like... jaldi chabi do! 🤣</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/cartrip_after1monthWonumberplate.JPG" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">First trip (no number plate yet!) 😎</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/her_mainphoto.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Main Character Energy ✨</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/her_pose.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Looking cool 🌟</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/together-1.jpg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Best Duo 💖</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/together-2.jpg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Partner in Crime 🕵️‍♀️</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/together-3.jpg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Always there for me 💯</p></div></div></div>
+                <div class="photo-card"><div class="photo-card__inner"><div class="photo-card__glow"></div><img loading="lazy" src="assets/images/together_standing.jpeg" alt="Gallery Photo" class="photo-card__image"><div class="photo-card__info"><p class="photo-card__description">Siblings for life 🧿</p></div></div></div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- LETTER SECTION -->
+    <section class="letter" id="letter" data-bg-color="#FDF5EE">
+        <div class="letter__petals">
+            <!-- Petals generated by CSS -->
+            <div class="letter__petal" style="left: 10%; animation-delay: 0s;"></div>
+            <div class="letter__petal" style="left: 30%; animation-delay: 2s;"></div>
+            <div class="letter__petal" style="left: 50%; animation-delay: 4s;"></div>
+            <div class="letter__petal" style="left: 70%; animation-delay: 1s;"></div>
+            <div class="letter__petal" style="left: 90%; animation-delay: 3s;"></div>
+        </div>
+
+        <div class="letter__container">
+            <div class="letter__paper">
+                <div class="letter__corner letter__corner--tl"></div>
+                <div class="letter__corner letter__corner--tr"></div>
+                <div class="letter__corner letter__corner--bl"></div>
+                <div class="letter__corner letter__corner--br"></div>
+
+                <div class="letter__content handwritten">
+                    <h2 class="letter__greeting">Dear Akriti Didi,</h2>
+                    
+                    <p class="letter__line">You know I'm not always the best at saying this stuff out loud.</p>
+                    <p class="letter__line">So I figured I'd write some code instead.</p>
+                    
+                    <p class="letter__line letter__line--gap">You've always been the benchmark I look up to.</p>
+                    <p class="letter__line">From teaching me C programming to saving me in engineering math,</p>
+                    <p class="letter__line">you've always had my back (even during that physics exam 🕵️‍♂️).</p>
+                    
+                    <p class="letter__line letter__line--gap">We fight. A lot.</p>
+                    <p class="letter__line letter__line--quote">"He drives rash and is a noob!"</p>
+                    <p class="letter__line">But at the end of the day, I wouldn't trade our bond for anything.</p>
+                    
+                    <p class="letter__line letter__line--big">Happy Rakshabandhan.</p>
+                    <p class="letter__line">Thank you for everything you do.</p>
+
+                    <div class="letter__signature">
+                        <span class="letter__sign-off">With love,</span><br>
+                        <span class="letter__name">Avichal</span>
+                    </div>
+                </div>
+
+                <div class="letter__seal" data-magnetic>
+                    <span class="letter__seal-text">A</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINALE SECTION -->
+    <section class="finale" id="finale" data-bg-color="#1E1828">
+        <div class="finale__fireworks"></div>
+
+        <div class="finale__content">
+            <div class="finale__collage">
+                <div class="finale__photo" style="--delay: -1"><img loading="lazy" src="assets/images/together-1.jpg" alt="Us"></div>
+                <div class="finale__photo" style="--delay: 0"><img loading="lazy" src="assets/images/akriti-1.jpg" alt="Akriti"></div>
+                <div class="finale__photo" style="--delay: 1"><img loading="lazy" src="assets/images/together-3.jpg" alt="Us"></div>
+                <div class="finale__photo" style="--delay: -0.5"><img loading="lazy" src="assets/images/akriti-2.jpg" alt="Akriti"></div>
+                <div class="finale__photo" style="--delay: 0.5"><img loading="lazy" src="assets/images/together-2.jpg" alt="Us"></div>
+                <div class="finale__photo" style="--delay: -1.5"><img loading="lazy" src="assets/images/together-1.jpg" alt="Us"></div>
+            </div>
+
+            <div class="finale__message">
+                <h2 class="finale__title">To the best <span class="finale__title-name">Sister</span></h2>
+                <p class="finale__tagline">Here's to many more memories, fights, and expressway drives.</p>
+            </div>
+        </div>
+
+        <button class="finale__rocket" aria-label="Launch Fireworks" data-magnetic>🚀</button>
+
+        <div class="finale__footer">
+            <p class="finale__credit">Built with <span class="finale__lines-count">10,000+</span> lines of love</p>
+            <p class="finale__by">By Avichal</p>
+            <p class="finale__year">Rakshabandhan 2026</p>
+        </div>
+    </section>
+
+    <!-- Vendor Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.27/bundled/lenis.min.js"></script>
+
+    <!-- App Scripts (Order Matters) -->
+    <script src="js/utils/math.js"></script>
+    <script src="js/utils/dom.js"></script>
+    <script src="js/utils/detect.js"></script>
+    
+    <script src="js/core/smooth-scroll.js"></script>
+    <script src="js/core/cursor.js"></script>
+    <script src="js/core/magnetic.js"></script>
+    <script src="js/core/parallax.js"></script>
+    <script src="js/core/preloader.js"></script>
+    
+    <script src="js/effects/particles.js"></script>
+    <script src="js/effects/film-grain.js"></script>
+    <script src="js/effects/confetti.js"></script>
+    <script src="js/effects/fireworks.js"></script>
+    <script src="js/effects/sparkle-trail.js"></script>
+    <script src="js/effects/emoji-rain.js"></script>
+    <script src="js/effects/text-scramble.js"></script>
+    <script src="js/effects/color-shift.js"></script>
+    <script src="js/effects/opening-ceremony.js"></script>
+    
+    <script src="js/sections/hero.js"></script>
+    <script src="js/sections/stories.js"></script>
+    <script src="js/sections/gallery.js"></script>
+    <script src="js/sections/letter.js"></script>
+    <script src="js/sections/finale.js"></script>
+    
+    <script src="js/core/app.js"></script>
+</body>
+</html>

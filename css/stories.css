@@ -1,0 +1,310 @@
+/* ============================================================
+   STORIES.CSS — Full-screen pinned story cards (Serene Theme)
+   ============================================================ */
+
+.stories {
+  position: relative;
+  background: var(--r-bg-dark);
+  color: var(--r-text-on-dark);
+  padding: 0;
+  z-index: 2;
+}
+
+/* ---- Pinning & Layout ---- */
+.stories__pin-container {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.stories__track {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+
+.slide-panel {
+  width: 100vw;
+  height: 100vh;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Header ---- */
+.stories__header {
+  text-align: center;
+  padding: 0 var(--r-container-padding);
+}
+
+/* ---- Story Counter ---- */
+.stories__counter {
+  position: fixed;
+  top: var(--r-space-40);
+  right: var(--r-space-40);
+  font-family: var(--r-font-heading);
+  font-size: var(--r-fs-h4);
+  color: var(--r-accent);
+  opacity: 0;
+  z-index: var(--r-z-stories-nav);
+  pointer-events: none;
+  transition: opacity var(--r-trans-normal);
+  font-variant-numeric: tabular-nums;
+}
+
+.stories__counter.visible { opacity: 1; }
+
+.stories__current {
+  font-weight: var(--r-fw-black);
+  font-size: 1.5em;
+}
+
+.stories__separator {
+  opacity: 0.4;
+  margin: 0 0.2em;
+}
+
+.stories__total {
+  opacity: 0.5;
+}
+
+/* ---- Navigation Dots ---- */
+.stories__nav {
+  position: fixed;
+  right: var(--r-space-24);
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--r-space-16);
+  z-index: var(--r-z-stories-nav);
+  opacity: 0;
+  transition: opacity var(--r-trans-normal);
+}
+
+.stories__nav.visible { opacity: 1; }
+
+.stories__nav-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--r-accent);
+  background: transparent;
+  cursor: pointer;
+  transition: all var(--r-trans-fast) var(--r-ease-spring);
+  position: relative;
+}
+
+.stories__nav-dot::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--r-accent);
+  transform: scale(0);
+  transition: transform var(--r-trans-fast) var(--r-ease-spring);
+}
+
+.stories__nav-dot.active {
+  border-color: var(--r-accent);
+  transform: scale(1.3);
+}
+
+.stories__nav-dot.active::before {
+  transform: scale(1);
+}
+
+.stories__nav-dot:hover {
+  border-color: var(--r-accent-light);
+  transform: scale(1.2);
+}
+
+.stories__nav-line {
+  width: 1px;
+  height: 0%;
+  background: var(--r-accent);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  transition: height 0.1s linear;
+  opacity: 0.3;
+}
+
+/* ---- Story Card ---- */
+.story-card {
+  position: relative;
+}
+
+.story-card__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--r-space-64);
+  max-width: var(--r-container-xl);
+  width: 100%;
+  align-items: center;
+}
+
+.story-card:nth-child(even) .story-card__inner {
+  direction: rtl;
+}
+.story-card:nth-child(even) .story-card__inner > * {
+  direction: ltr;
+}
+
+/* ---- Story Media ---- */
+.story-card__media {
+  position: relative;
+}
+
+.story-card__image-wrapper {
+  position: relative;
+  border-radius: var(--r-radius-lg);
+  overflow: hidden;
+  aspect-ratio: 4/5;
+  box-shadow: var(--r-shadow-strong);
+}
+
+/* Glow behind image */
+.story-card__image-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: calc(var(--r-radius-lg) + 8px);
+  background: var(--r-grad-aurora);
+  opacity: 0.15;
+  filter: blur(15px);
+  z-index: -1;
+}
+
+/* Clip-path reveal variations */
+.story-card__image-wrapper[data-reveal="circle"] {
+  clip-path: circle(0% at 50% 50%);
+}
+.story-card__image-wrapper[data-reveal="left-wipe"] {
+  clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+}
+.story-card__image-wrapper[data-reveal="diamond"] {
+  clip-path: polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%);
+}
+.story-card__image-wrapper[data-reveal="diagonal"] {
+  clip-path: polygon(0 0, 0 0, 0 0);
+}
+.story-card__image-wrapper[data-reveal="top-curtain"] {
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+}
+.story-card__image-wrapper[data-reveal="zoom"] {
+  clip-path: inset(50% 50% 50% 50%);
+}
+
+/* Revealed states */
+.story-card__image-wrapper.revealed[data-reveal="circle"] {
+  clip-path: circle(75% at 50% 50%);
+}
+.story-card__image-wrapper.revealed[data-reveal="left-wipe"] {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.story-card__image-wrapper.revealed[data-reveal="diamond"] {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+.story-card__image-wrapper.revealed[data-reveal="diagonal"] {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.story-card__image-wrapper.revealed[data-reveal="top-curtain"] {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+.story-card__image-wrapper.revealed[data-reveal="zoom"] {
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.story-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+
+.story-card__number {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-family: var(--r-font-heading);
+  font-size: var(--r-fs-story-number);
+  font-weight: var(--r-fw-black);
+  color: var(--r-accent);
+  opacity: 0.06;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---- Story Content ---- */
+.story-card__content {
+  padding: var(--r-space-32) 0;
+}
+
+.story-card__emoji {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  display: block;
+  margin-bottom: var(--r-space-16);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.story-card__title {
+  font-size: var(--r-fs-h3);
+  color: var(--r-accent);
+  margin-bottom: var(--r-space-24);
+  opacity: 0;
+}
+
+.story-card__text {
+  font-size: var(--r-fs-body-lg);
+  line-height: var(--r-lh-relaxed);
+  color: var(--r-text-on-dark);
+}
+
+.story-card__text p {
+  margin-bottom: var(--r-space-16);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ---- Speed Counter ---- */
+.story-card__counter {
+  font-family: var(--r-font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: var(--r-fw-black);
+  color: var(--r-accent);
+  font-variant-numeric: tabular-nums;
+  display: inline-block;
+}
+
+/* ---- Emoji Rain ---- */
+.emoji-rain-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--r-z-overlay);
+  overflow: hidden;
+}
+
+.emoji-rain-drop {
+  position: absolute;
+  top: -50px;
+  animation: emoji-fall linear forwards;
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes emoji-fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+  }
+}

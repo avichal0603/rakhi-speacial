@@ -1,0 +1,10 @@
+<svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+  <!-- Left Thread -->
+  <path d="M10,50 Q40,30 70,50 T100,50" />
+  <!-- Right Thread -->
+  <path d="M190,50 Q160,70 130,50 T100,50" />
+  <!-- Center Mandala / Gem -->
+  <path d="M100,35 A15,15 0 1,1 99.9,35 Z" />
+  <path d="M100,20 L105,35 L120,40 L105,45 L100,60 L95,45 L80,40 L95,35 Z" />
+  <path d="M100,45 A5,5 0 1,1 99.9,45 Z" />
+</svg>

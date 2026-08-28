@@ -1,0 +1,408 @@
+/* ============================================================
+   OPENING.CSS — Grand Opening Ceremony
+   Rakhi Tying Animation + Gift Box Unboxing + Widget Entrance
+   ============================================================ */
+
+/* ---- Opening Overlay ---- */
+.opening-ceremony {
+  position: fixed;
+  inset: 0;
+  z-index: var(--r-z-opening);
+  background: var(--r-bg-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  perspective: 1200px;
+}
+
+.opening-ceremony::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(600px circle at 20% 30%, rgba(242,208,214,0.4), transparent 60%),
+    radial-gradient(500px circle at 80% 60%, rgba(176,196,222,0.3), transparent 60%),
+    radial-gradient(400px circle at 50% 80%, rgba(200,184,216,0.25), transparent 60%);
+  animation: opening-aurora 8s ease-in-out infinite alternate;
+}
+
+@keyframes opening-aurora {
+  0% { transform: translate(0,0) scale(1); opacity: 1; }
+  50% { transform: translate(20px, -15px) scale(1.05); opacity: 0.8; }
+  100% { transform: translate(-10px, 10px) scale(1.02); opacity: 1; }
+}
+
+/* ---- Floating Orbs in Background ---- */
+.opening__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0;
+  animation: orb-float 6s ease-in-out infinite alternate;
+}
+
+.opening__orb--1 {
+  width: 300px; height: 300px;
+  background: rgba(242, 208, 214, 0.5);
+  top: 10%; left: 10%;
+  animation-delay: 0s;
+}
+.opening__orb--2 {
+  width: 250px; height: 250px;
+  background: rgba(176, 196, 222, 0.4);
+  top: 60%; right: 15%;
+  animation-delay: 2s;
+}
+.opening__orb--3 {
+  width: 200px; height: 200px;
+  background: rgba(200, 184, 216, 0.35);
+  bottom: 20%; left: 40%;
+  animation-delay: 4s;
+}
+
+@keyframes orb-float {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(30px, -30px) scale(1.2); }
+}
+
+/* ---- Stage Content ---- */
+.opening__stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* ---- Rakhi Thread SVG Container ---- */
+.opening__rakhi-scene {
+  position: relative;
+  width: clamp(280px, 50vw, 500px);
+  height: clamp(200px, 35vw, 350px);
+}
+
+.opening__rakhi-svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* SVG Thread Drawing */
+.opening__thread {
+  fill: none;
+  stroke: var(--r-accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  filter: drop-shadow(0 0 8px rgba(212,137,155,0.4));
+}
+
+.opening__thread--gold {
+  stroke: var(--r-secondary);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px rgba(196,149,106,0.4));
+}
+
+/* Rakhi Center Ornament */
+.opening__ornament {
+  fill: none;
+  stroke: var(--r-accent);
+  stroke-width: 2;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+  transform-origin: center;
+}
+
+.opening__ornament-fill {
+  opacity: 0;
+  fill: var(--r-blush);
+  transform-origin: center;
+}
+
+.opening__gem {
+  opacity: 0;
+  transform-origin: center;
+}
+
+.opening__sparkle {
+  opacity: 0;
+  fill: var(--r-secondary-light);
+  transform-origin: center;
+}
+
+/* ---- Gift Box ---- */
+.opening__giftbox {
+  position: relative;
+  width: clamp(120px, 18vw, 200px);
+  height: clamp(120px, 18vw, 200px);
+  perspective: 600px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  transform: translateY(40px) scale(0.8);
+}
+
+.giftbox__body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 75%;
+  background: linear-gradient(135deg, var(--r-blush), var(--r-frost));
+  border-radius: var(--r-radius-md);
+  box-shadow:
+    0 10px 40px rgba(212,137,155,0.2),
+    inset 0 2px 0 rgba(255,255,255,0.5),
+    inset 0 -2px 0 rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.giftbox__body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(212,137,155,0.3), rgba(212,137,155,0.1));
+}
+
+.giftbox__lid {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 110%;
+  height: 30%;
+  background: linear-gradient(135deg, var(--r-accent-light), var(--r-blush));
+  border-radius: var(--r-radius-md) var(--r-radius-md) 0 0;
+  transform-origin: bottom center;
+  z-index: 2;
+  box-shadow: 0 -4px 20px rgba(212,137,155,0.15);
+}
+
+.giftbox__lid::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--r-secondary);
+  box-shadow:
+    0 0 20px rgba(196,149,106,0.4),
+    inset 0 2px 4px rgba(255,255,255,0.3);
+}
+
+.giftbox__ribbon-left,
+.giftbox__ribbon-right {
+  position: absolute;
+  top: -15%;
+  width: 25px;
+  height: 50px;
+  border-radius: 50% 50% 0 0;
+  z-index: 3;
+}
+
+.giftbox__ribbon-left {
+  left: 35%;
+  background: var(--r-secondary);
+  transform: rotate(-15deg);
+  transform-origin: bottom center;
+}
+
+.giftbox__ribbon-right {
+  right: 35%;
+  background: var(--r-secondary-light);
+  transform: rotate(15deg);
+  transform-origin: bottom center;
+}
+
+/* Gift reveal items */
+.giftbox__reveal {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.giftbox__reveal-item {
+  font-size: 1.8rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* ---- Widget Cards ---- */
+.opening__widgets {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 600px;
+  opacity: 0;
+}
+
+.opening__widget {
+  background: var(--r-bg-glass);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: var(--r-radius-lg);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+  box-shadow: var(--r-shadow-glass);
+  transition: transform 0.3s var(--r-ease-spring), box-shadow 0.3s;
+}
+
+.opening__widget:hover {
+  transform: translateY(-2px) scale(1.02) !important;
+  box-shadow: var(--r-shadow-blush);
+}
+
+.opening__widget-icon {
+  font-size: 1.5rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.opening__widget-icon--blush { background: rgba(242,208,214,0.5); }
+.opening__widget-icon--blue { background: rgba(176,196,222,0.5); }
+.opening__widget-icon--lavender { background: rgba(200,184,216,0.5); }
+.opening__widget-icon--gold { background: rgba(232,200,168,0.5); }
+
+.opening__widget-text {
+  font-family: var(--r-font-body);
+  font-size: var(--r-fs-small);
+  font-weight: var(--r-fw-medium);
+  color: var(--r-text);
+  line-height: 1.3;
+}
+
+.opening__widget-label {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--r-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2px;
+}
+
+/* ---- Opening Message ---- */
+.opening__message {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.opening__message h2 {
+  font-family: var(--r-font-heading);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: var(--r-fw-bold);
+  color: var(--r-text);
+  margin-bottom: 0.5rem;
+}
+
+.opening__message h2 span {
+  color: var(--r-accent);
+  display: inline-block;
+}
+
+.opening__message p {
+  font-size: var(--r-fs-small);
+  color: var(--r-text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ---- Skip Button ---- */
+.opening__skip {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: calc(var(--r-z-opening) + 1);
+  font-family: var(--r-font-body);
+  font-size: var(--r-fs-tiny);
+  color: var(--r-text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--r-radius-full);
+  background: var(--r-bg-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: all 0.3s var(--r-ease-spring);
+  opacity: 0;
+  animation: skip-fade-in 0.5s 2s forwards;
+}
+
+.opening__skip:hover {
+  background: var(--r-blush);
+  color: var(--r-text);
+  transform: scale(1.05);
+}
+
+@keyframes skip-fade-in {
+  to { opacity: 0.7; }
+}
+
+/* ---- Opening Exit ---- */
+.opening-ceremony.exit {
+  pointer-events: none;
+}
+
+.opening-ceremony.exit .opening__stage {
+  animation: stage-exit 0.8s var(--r-ease-out-expo) forwards;
+}
+
+@keyframes stage-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.1);
+    filter: blur(20px);
+  }
+}
+
+.opening-ceremony.exit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--r-bg-cream);
+  animation: curtain-close 1.2s var(--r-ease-in-out-quart) 0.3s forwards;
+  transform-origin: center;
+  clip-path: circle(150% at 50% 50%);
+}
+
+@keyframes curtain-close {
+  to {
+    clip-path: circle(0% at 50% 50%);
+  }
+}
+
+/* ---- Particle Burst ---- */
+.opening__particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}

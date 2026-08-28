@@ -1,0 +1,213 @@
+/* ============================================================
+   RESPONSIVE.CSS — Tablet & Mobile breakpoints (Serene Theme)
+   ============================================================ */
+
+/* ---- Tablet (768px) ---- */
+@media (max-width: 768px) {
+  .stories__pin-container {
+    height: auto;
+    overflow: visible;
+  }
+  .stories__track {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    width: 100%;
+  }
+  .slide-panel {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+    padding: var(--r-space-64) 0;
+  }
+  .story-card__inner {
+    grid-template-columns: 1fr;
+    gap: var(--r-space-32);
+  }
+
+  .story-card:nth-child(even) .story-card__inner {
+    direction: ltr;
+  }
+
+  .story-card__media {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .story-card__number {
+    font-size: clamp(4rem, 10vw, 8rem);
+    bottom: -10px;
+    right: -10px;
+  }
+
+  .stories__counter {
+    top: var(--r-space-16);
+    right: var(--r-space-16);
+    font-size: var(--r-fs-body);
+  }
+
+  .stories__nav {
+    right: var(--r-space-12);
+    gap: var(--r-space-12);
+  }
+
+  .stories__nav-dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .gallery__track {
+    padding: var(--r-space-32) var(--r-space-32);
+    gap: var(--r-space-24);
+  }
+
+  .gift-card {
+    width: 280px;
+  }
+
+  .finale__collage {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--r-space-12);
+  }
+
+  .hero__image-container {
+    width: 60vw;
+    height: 70vw;
+  }
+
+  .letter__paper {
+    padding: var(--r-space-32);
+  }
+
+  /* Opening ceremony responsive */
+  .opening__widgets {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .opening__widget {
+    width: 80%;
+    max-width: 280px;
+  }
+
+  .opening__giftbox {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+/* ---- Mobile (480px) ---- */
+@media (max-width: 480px) {
+  section {
+    min-height: 100svh;
+  }
+
+  .hero__title {
+    font-size: clamp(2.2rem, 10vw, 4rem);
+  }
+
+  .hero__image-container {
+    width: 70vw;
+    height: 80vw;
+  }
+
+  .hero__scroll-indicator {
+    bottom: var(--r-space-24);
+  }
+
+  .story-card {
+    padding: var(--r-space-32) var(--r-space-16);
+  }
+
+  .story-card__text {
+    font-size: var(--r-fs-body);
+  }
+
+  .gallery__header {
+    margin-bottom: var(--r-space-32);
+  }
+
+  .gift-card {
+    width: 250px;
+  }
+
+  .gift-card__name,
+  .gift-card__description {
+    opacity: 1;
+    transform: none;
+  }
+
+  .letter__paper {
+    padding: var(--r-space-24);
+  }
+
+  .letter__line--quote {
+    padding-left: var(--r-space-16);
+  }
+
+  .letter__seal {
+    width: 55px;
+    height: 55px;
+    right: 20px;
+    bottom: -15px;
+  }
+
+  .finale__collage {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--r-space-8);
+  }
+
+  .finale__rocket {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+    bottom: var(--r-space-16);
+    right: var(--r-space-16);
+  }
+
+  .finale__title {
+    font-size: clamp(1.8rem, 8vw, 3rem);
+  }
+
+  .stories__nav { display: none; }
+
+  /* Opening on mobile */
+  .opening__rakhi-scene {
+    width: 250px;
+    height: 180px;
+  }
+
+  .opening__skip {
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
+
+/* ---- Reduced particle count flag ---- */
+@media (max-width: 768px) {
+  body { --r-particle-count: 60; }
+}
+@media (min-width: 769px) and (max-width: 1200px) {
+  body { --r-particle-count: 120; }
+}
+@media (min-width: 1201px) {
+  body { --r-particle-count: 200; }
+}
+
+/* ---- High DPI adjustments ---- */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .film-grain { opacity: 0.02; }
+}
+
+/* ---- Reduced Motion ---- */
+@media (prefers-reduced-motion: reduce) {
+  .hero__gradient-mesh { animation: none; }
+  .hero__float-item { animation: none; opacity: 0.5; }
+  .hero__scroll-arrow { animation: none; }
+  .letter__petal { animation: none; display: none; }
+  .emoji-rain-drop { animation: none; display: none; }
+  .cursor-dot, .cursor-ring, .cursor-trail-dot { display: none; }
+  .opening-ceremony { display: none; }
+  body { cursor: auto; }
+}

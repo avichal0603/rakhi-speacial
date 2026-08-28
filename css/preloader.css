@@ -1,0 +1,153 @@
+/* ============================================================
+   PRELOADER.CSS — Full-screen loading screen (Serene Theme)
+   ============================================================ */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: var(--r-z-preloader);
+  background: var(--r-bg-night);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  will-change: clip-path;
+}
+
+/* Aurora background glow */
+.preloader::before {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(400px circle at 30% 40%, rgba(212,137,155,0.15), transparent),
+    radial-gradient(350px circle at 70% 60%, rgba(176,196,222,0.12), transparent),
+    radial-gradient(300px circle at 50% 50%, rgba(200,184,216,0.1), transparent);
+  animation: preloader-glow 6s ease-in-out infinite alternate;
+}
+
+@keyframes preloader-glow {
+  0% { transform: translate(0,0) rotate(0deg); }
+  100% { transform: translate(20px, -10px) rotate(2deg); }
+}
+
+.preloader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--r-space-32);
+  position: relative;
+  z-index: 2;
+}
+
+.preloader__rakhi {
+  width: 200px;
+  height: 100px;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.preloader__rakhi svg {
+  width: 100%;
+  height: 100%;
+}
+
+.preloader__rakhi svg path {
+  fill: none;
+  stroke: var(--r-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+}
+
+.preloader__counter {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.preloader__number {
+  font-family: var(--r-font-heading);
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: var(--r-fw-black);
+  color: var(--r-accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.preloader__percent {
+  font-family: var(--r-font-heading);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  color: var(--r-accent-light);
+  opacity: 0.6;
+}
+
+.preloader__text {
+  font-family: var(--r-font-body);
+  font-size: var(--r-fs-small);
+  color: var(--r-text-muted);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* --- Preloader Animations --- */
+@keyframes preloader-dash {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes preloader-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes preloader-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.preloader.animate .preloader__rakhi {
+  animation: preloader-fade-in 0.6s var(--r-ease-out-expo) 0.2s forwards;
+}
+
+.preloader.animate .preloader__rakhi svg path {
+  animation: preloader-dash 2.5s var(--r-ease-out-expo) 0.5s forwards;
+}
+
+.preloader.animate .preloader__counter {
+  animation: preloader-fade-in 0.5s var(--r-ease-out-expo) 0.4s forwards;
+}
+
+.preloader.animate .preloader__text {
+  animation: preloader-fade-in 0.5s var(--r-ease-out-expo) 0.6s forwards,
+             preloader-pulse 2s ease-in-out 1s infinite;
+}
+
+/* --- Preloader Exit --- */
+.preloader.exit {
+  animation: preloader-exit 1s var(--r-ease-in-out-quart) forwards;
+}
+
+@keyframes preloader-exit {
+  0% { clip-path: circle(150% at 50% 50%); }
+  100% { clip-path: circle(0% at 50% 50%); }
+}
+
+.preloader.exit .preloader__content {
+  animation: preloader-content-exit 0.5s var(--r-ease-out-expo) forwards;
+}
+
+@keyframes preloader-content-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.1);
+    filter: blur(10px);
+  }
+}

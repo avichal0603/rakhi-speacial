@@ -1,0 +1,255 @@
+/* ============================================================
+   BASE.CSS — Global typography, layout, utility styles
+   Serene Theme: Glassmorphism, soft colors, dreamy feel
+   ============================================================ */
+
+body {
+  font-family: var(--r-font-body);
+  font-size: var(--r-fs-body);
+  font-weight: var(--r-fw-regular);
+  line-height: var(--r-lh-normal);
+  color: var(--r-text);
+  background-color: var(--r-bg-cream);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ---- Typography Scale ---- */
+h1, .h1 {
+  font-family: var(--r-font-heading);
+  font-size: var(--r-fs-h1);
+  font-weight: var(--r-fw-black);
+  line-height: var(--r-lh-tight);
+  letter-spacing: -0.02em;
+}
+h2, .h2 {
+  font-family: var(--r-font-heading);
+  font-size: var(--r-fs-h2);
+  font-weight: var(--r-fw-bold);
+  line-height: var(--r-lh-tight);
+  letter-spacing: -0.01em;
+}
+h3, .h3 {
+  font-family: var(--r-font-heading);
+  font-size: var(--r-fs-h3);
+  font-weight: var(--r-fw-bold);
+  line-height: 1.2;
+}
+h4, .h4 {
+  font-family: var(--r-font-heading);
+  font-size: var(--r-fs-h4);
+  font-weight: var(--r-fw-semibold);
+  line-height: 1.3;
+}
+
+.handwritten {
+  font-family: var(--r-font-handwritten);
+  font-size: var(--r-fs-handwritten);
+  line-height: var(--r-lh-relaxed);
+}
+
+code {
+  font-family: 'Fira Code', 'SF Mono', 'Consolas', monospace;
+  background: rgba(196, 149, 106, 0.12);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--r-accent);
+}
+
+em {
+  font-style: italic;
+  color: var(--r-secondary);
+}
+
+strong {
+  font-weight: var(--r-fw-bold);
+}
+
+/* ---- Layout ---- */
+.container {
+  width: 100%;
+  max-width: var(--r-container-xl);
+  margin: 0 auto;
+  padding: 0 var(--r-container-padding);
+}
+
+section {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ---- Scroll Progress Bar ---- */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  background: var(--r-grad-progress);
+  z-index: var(--r-z-nav);
+  transition: none;
+  will-change: width;
+  box-shadow: 0 0 15px rgba(212, 137, 155, 0.4);
+}
+
+/* ---- Custom Cursor ---- */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--r-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--r-z-cursor);
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--r-accent);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: calc(var(--r-z-cursor) - 1);
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  transition: width 0.3s var(--r-ease-spring),
+              height 0.3s var(--r-ease-spring),
+              border-color 0.3s,
+              background-color 0.3s;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring.hover {
+  width: 60px;
+  height: 60px;
+  border-width: 2px;
+  background: rgba(212, 137, 155, 0.08);
+}
+
+.cursor-ring.click {
+  transform: translate(-50%, -50%) scale(0.85);
+}
+
+.cursor-trail-dot {
+  position: fixed;
+  border-radius: 50%;
+  background: var(--r-accent);
+  pointer-events: none;
+  z-index: calc(var(--r-z-cursor) - 2);
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity;
+}
+
+/* ---- Film Grain ---- */
+.film-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--r-z-grain);
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+}
+
+/* ---- Ambient Particles ---- */
+.ambient-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: var(--r-z-base);
+}
+
+/* ---- Highlight Effect ---- */
+.highlight {
+  background: linear-gradient(120deg, rgba(212,137,155,0.2) 0%, rgba(212,137,155,0.2) 100%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  background-position: 0 0;
+  transition: background-size var(--r-trans-slow) var(--r-ease-out-expo);
+  padding: 0.1em 0.2em;
+  border-radius: 3px;
+}
+
+.highlight.active {
+  background-size: 100% 100%;
+}
+
+/* ---- Reveal Utilities (for JS) ---- */
+.reveal-text .line {
+  display: block;
+  overflow: hidden;
+}
+.reveal-text .line-inner {
+  display: block;
+  transform: translateY(110%);
+  will-change: transform;
+}
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---- Section Dividers ---- */
+.section-divider {
+  width: 80px;
+  height: 2px;
+  background: var(--r-grad-aurora);
+  margin: var(--r-space-32) auto;
+  border-radius: var(--r-radius-full);
+}
+
+/* ---- Glassmorphism Utility ---- */
+.glass {
+  background: var(--r-bg-glass);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: var(--r-shadow-glass);
+}
+
+.glass-dark {
+  background: var(--r-bg-glass-dark);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Screen Reader Only ---- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ---- No Cursor on Touch ---- */
+@media (hover: none) and (pointer: coarse) {
+  body { cursor: auto; }
+  .cursor-dot,
+  .cursor-ring,
+  .cursor-trail-dot { display: none !important; }
+}
